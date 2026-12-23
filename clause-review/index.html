@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>雷同条款 · 关键差异 · 法律冲突 · 仲裁应对</title>
+<style>
+  :root{
+    --ink:#1f2328; --muted:#6b7280; --line:#e5e7eb;
+    --red:#c0392b; --red-bg:#fdeceb; --red-line:#e8b4ae;
+    --amber:#9a6400; --amber-bg:#fff5e0; --amber-line:#f0dcb4;
+    --blue:#1d5c8a; --blue-bg:#eef6fb; --blue-line:#bfd9ea;
+    --green:#1f7a4d; --green-bg:#eff8f3; --green-line:#bfe0cf;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;padding:40px 24px 80px;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:var(--ink);background:#fff;line-height:1.75;font-size:15px;}
+  .wrap{max-width:1120px;margin:0 auto;}
+  header{border-bottom:3px solid var(--ink);padding-bottom:16px;}
+  h1{font-size:25px;margin:0 0 10px;letter-spacing:.4px;}
+  .sub{color:var(--muted);font-size:13px;}
+  .stats{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 4px;}
+  .stat{flex:1 1 165px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;}
+  .stat b{display:block;font-size:23px;line-height:1.25;}
+  .stat span{font-size:12px;color:var(--muted);}
+  .s-all b{color:#111417;} .s-high b{color:var(--red);} .s-mid b{color:var(--amber);} .s-ok b{color:var(--green);}
+  .legend{margin:18px 0 8px;padding:13px 16px;background:#fafafa;border-left:4px solid var(--ink);font-size:13px;}
+  .legend span{display:inline-block;margin-right:16px;}
+  mark{background:var(--red-bg);color:var(--red);font-weight:600;padding:0 2px;border-radius:2px;}
+  mark.a{background:var(--amber-bg);color:var(--amber);}
+  h2{font-size:17.5px;margin:44px 0 12px;padding-bottom:8px;border-bottom:2px solid var(--ink);}
+  table.quick{width:100%;border-collapse:collapse;font-size:13px;}
+  table.quick th{background:#111417;color:#fff;text-align:left;padding:9px 10px;font-weight:600;position:sticky;top:0;}
+  table.quick td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top;}
+  table.quick tr:nth-child(even){background:#fcfcfd;}
+  table.quick a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1px solid #c9ced6;}
+  .tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap;}
+  .t-high{background:var(--red-bg);color:var(--red);border:1px solid var(--red-line);}
+  .t-mid{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-line);}
+  .t-ok{background:var(--green-bg);color:var(--green);border:1px solid var(--green-line);}
+  .t-full{background:#f1f3f5;color:#495057;border:1px solid #dee2e6;}
+  .t-part{background:#f4f0fa;color:#5b3f8c;border:1px solid #dcd0ee;}
+  .card{border:1px solid var(--line);border-left:5px solid #ccc;border-radius:10px;margin:16px 0;overflow:hidden;}
+  .card.lv-high{border-left-color:var(--red);}
+  .card.lv-mid{border-left-color:#d68910;}
+  .card.lv-ok{border-left-color:var(--green);}
+  .card>h3{margin:0;padding:11px 15px;background:#fafafa;border-bottom:1px solid var(--line);font-size:15px;display:flex;gap:9px;align-items:center;flex-wrap:wrap;}
+  .card>h3 .n{color:var(--muted);font-size:13px;font-weight:700;}
+  .cbody{padding:13px 15px 15px;}
+  .two{display:flex;gap:12px;flex-wrap:wrap;}
+  .orig{flex:1 1 290px;background:#fbfbfc;border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:12.8px;}
+  .orig .q{display:block;font-size:11.5px;color:var(--muted);letter-spacing:.3px;margin-bottom:4px;font-weight:600;}
+  .blk{margin-top:11px;border-radius:8px;padding:9px 13px;font-size:13.2px;}
+  .blk .t{display:block;font-size:11.5px;font-weight:700;letter-spacing:.8px;margin-bottom:3px;}
+  .b-diff{background:var(--amber-bg);border:1px solid var(--amber-line);} .b-diff .t{color:var(--amber);}
+  .b-law{background:var(--red-bg);border:1px solid var(--red-line);} .b-law .t{color:var(--red);}
+  .b-act{background:var(--blue-bg);border:1px solid var(--blue-line);} .b-act .t{color:var(--blue);}
+  .blk ul{margin:2px 0 0;padding-left:18px;} .blk li{margin:3px 0;}
+  .blk a{color:inherit;text-decoration:underline;text-decoration-style:dotted;}
+  ol.req,ul.ev{margin:8px 0 0;padding-left:22px;font-size:13.5px;}
+  ol.req li,ul.ev li{margin:6px 0;}
+  footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;}
+  @media print{
+    body{padding:0;font-size:11px;}
+    .card{break-inside:avoid;} table.quick th{position:static;-webkit-print-color-adjust:exact;}
+    mark,.tag,.stat b,.blk,.card>h3{-webkit-print-color-adjust:exact;}
+    h2{break-after:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>雷同条款 · 关键差异 · 法律冲突 · 仲裁应对</h1>
+  <div class="sub">比对文本：《员工手册 2025 年 11 月版本》（2025-11-01 实施）｜《正式员工劳动合同（中方员工入职适用）》及《员工手册递交确认及对条款的理解声明》（2024.03.15 签署）</div>
+  <div class="sub">制表：2026-12-23　｜　法条原文均指向 pkulaw.com</div>
+</header>
+
+<div class="stats">
+  <div class="stat s-all"><b>15</b><span>组雷同条款</span></div>
+  <div class="stat s-high"><b>7</b><span>组存在违法／无效风险</span></div>
+  <div class="stat s-mid"><b>6</b><span>组存在瑕疵或高举证风险</span></div>
+  <div class="stat s-ok"><b>2</b><span>组无实质冲突</span></div>
+</div>
+
+<div class="legend">
+  <span><mark>红色</mark>＝两份文件表述雷同</span>
+  <span><mark class="a">橙黄</mark>＝雷同中的关键差异</span>
+  <span><span class="tag t-high">高</span> 违法／条款可能无效</span>
+  <span><span class="tag t-mid">中</span> 瑕疵／举证风险</span>
+  <span><span class="tag t-ok">低</span> 无实质冲突</span>
+</div>
+
+<h2>一、速查表</h2>
+<table class="quick">
+<colgroup><col style="width:40px"><col style="width:150px"><col style="width:64px"><col style="width:60px"><col></colgroup>
+<thead><tr><th>#</th><th>事项</th><th>雷同度</th><th>冲突</th><th>核心法条</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><a href="#i1">工时制度总则</a></td><td><span class="tag t-full">逐字</span></td><td><span class="tag t-ok">低</span></td><td>《劳动法》第 39 条</td></tr>
+<tr><td>2</td><td><a href="#i2">特殊工时适用范围</a></td><td><span class="tag t-part">部分</span></td><td><span class="tag t-mid">中</span></td><td>《劳动法》第 39 条；《劳动合同法》第 35 条</td></tr>
+<tr><td>3</td><td><a href="#i3">请假手续与旷工</a></td><td><span class="tag t-part">部分</span></td><td><span class="tag t-high">高</span></td><td>《劳动合同法》第 35、40 条；《工资支付暂行规定》第 16 条</td></tr>
+<tr><td>4</td><td><a href="#i4">法定假期</a></td><td><span class="tag t-part">部分</span></td><td><span class="tag t-high">高</span></td><td>《职工带薪年休假条例》第 2 条；《女职工劳动保护特别规定》第 5 条；《北京市工资支付规定》第 21 条</td></tr>
+<tr><td>5</td><td><a href="#i5">工资构成</a></td><td><span class="tag t-part">部分</span></td><td><span class="tag t-mid">中</span></td><td>《劳动合同法》第 35 条；《工资支付暂行规定》第 12 条</td></tr>
+<tr><td>6</td><td><a href="#i6">发薪与工资异议期</a></td><td><span class="tag t-full">完全</span></td><td><span class="tag t-mid">中</span></td><td>《劳动争议调解仲裁法》第 27 条；《劳动合同法》第 26 条</td></tr>
+<tr><td>7</td><td><a href="#i7">社会保险与公积金</a></td><td><span class="tag t-full">逐字</span></td><td><span class="tag t-ok">低</span></td><td>—（符合法律规定）</td></tr>
+<tr><td>8</td><td><a href="#i8">病假、工伤与三期待遇</a></td><td><span class="tag t-part">部分</span></td><td><span class="tag t-high">高</span></td><td>《北京市工资支付规定》第 21 条；《女职工劳动保护特别规定》第 5 条</td></tr>
+<tr><td>9</td><td><a href="#i9">规章制度与处分权</a></td><td><span class="tag t-part">部分</span></td><td><span class="tag t-high">高</span></td><td>《劳动合同法》第 4 条；司法解释（一）第 50 条</td></tr>
+<tr><td>10</td><td><a href="#i10">保密义务</a></td><td><span class="tag t-part">部分</span></td><td><span class="tag t-mid">中</span></td><td>《劳动合同法》第 39 条</td></tr>
+<tr><td>11</td><td><a href="#i11">保密协议与竞业限制</a></td><td><span class="tag t-part">部分</span></td><td><span class="tag t-mid">中</span></td><td>《劳动合同法》第 23、25 条</td></tr>
+<tr><td>12</td><td><a href="#i12">辞职提前通知</a></td><td><span class="tag t-full">逐字</span></td><td><span class="tag t-high">高</span></td><td>《劳动合同法》第 37 条</td></tr>
+<tr><td>13</td><td><a href="#i13">劳动合同终止情形</a></td><td><span class="tag t-full">逐条</span></td><td><span class="tag t-high">高</span></td><td>《实施条例》第 13 条；《劳动合同法》第 44、46 条；北京规定第 40、47 条</td></tr>
+<tr><td>14</td><td><a href="#i14">离职手续与交接</a></td><td><span class="tag t-part">部分</span></td><td><span class="tag t-mid">中</span></td><td>《劳动合同法》第 37、39 条</td></tr>
+<tr><td>15</td><td><a href="#i15">试用期与录用条件</a></td><td><span class="tag t-part">部分</span></td><td><span class="tag t-high">高</span></td><td>《劳动合同法》第 39、40 条</td></tr>
+</tbody>
+</table>
+
+<h2>二、逐条：原文 · 差异 · 法律冲突 · 应对</h2>
+
+<!-- 1 -->
+<div class="card lv-ok" id="i1">
+  <h3><span class="n">01</span>工时制度总则 <span class="tag t-full">逐字雷同</span> <span class="tag t-ok">无实质冲突</span></h3>
+  <div class="cbody">
+    <div class="two">
+      <div class="orig"><span class="q">合同 4.1</span>甲方根据乙方的岗位，分别实行<mark>标准工时工作制、不定时工作制或综合计算工时工作制</mark>。在<mark>岗位尚未经审批机关批准</mark>实行不定时工作制或综合计算工时的情况下，<mark>岗位实行标准工时制</mark>。</div>
+      <div class="orig"><span class="q">手册 1. 引言</span>……在<mark>岗位尚未经审批机关批准</mark>实行不定时工作制或综合计算工时的情况下，<mark>员工岗位实行标准工时制</mark>。</div>
+    </div>
+    <div class="blk b-diff"><span class="t">关键差异</span>仅「乙方」改为「员工」，无实质差异。</div>
+    <div class="blk b-law"><span class="t">法律冲突</span>无。该表述与《劳动法》第 39 条（<a href="https://www.pkulaw.com/chl/6393f2e43412bddbbdfb.html?way=mcp#tiao_39" target="_blank">原文↗</a>）一致：特殊工时须经批准，未经批准即标准工时。</div>
+    <div class="blk b-act"><span class="t">仲裁应对</span>把它当作<b>对你有利的基准</b>使用：先确认你的岗位属于哪一种工时制；公司若主张特殊工时，要求其出示劳动行政部门的批准文件。拿不出，就按标准工时主张加班费。</div>
+  </div>
+</div>
+
+<!-- 2 -->
+<div class="card lv-mid" id="i2">
+  <h3><span class="n">02</span>特殊工时适用范围 <span class="tag t-part">部分重叠</span> <span class="tag t-mid">瑕疵：缺审批</span></h3>
+  <div class="cbody">
+    <div class="two">
+      <div class="orig"><span class="q">合同 4.2</span>甲方可根据部分岗位特征、业务状况，<mark>经劳动行政部门批准，实行不定时工作制或综合计算工时工作制</mark>……乙方在此同意<mark class="a">无条件接受</mark>工时制度的变更。</div>
+      <div class="orig"><span class="q">手册 1.2</span>适用于<mark>综合计算工时工作制</mark>的员工包括但不限于客户服务人员、技术支持工程师、开发测试工程师；适用于<mark>不定时工作制</mark>的员工包括但不限于销售人员、高级管理人员和司机。</div>
+    </div>
+    <div class="blk b-diff"><span class="t">关键差异</span>合同以「经劳动行政部门批准」为前提；手册直接按岗位类别罗列适用对象，<b>未附任何审批文件</b>，也未提示「未获批准仍按标准工时」。</div>
+    <div class="blk b-law"><span class="t">法律冲突</span>《劳动法》第 39 条（<a href="https://www.pkulaw.com/chl/6393f2e43412bddbbdfb.html?way=mcp#tiao_39" target="_blank">原文↗</a>）：企业实行不定时或综合计算工时，须经劳动行政部门批准。合同 4.2 的「无条件接受」还与《劳动合同法》第 35 条（<a href="https://www.pkulaw.com/chl/7ab5e7d605f859e6bdfb.html?way=mcp#tiao_35" target="_blank">原文↗</a>）要求的协商一致相悖。</div>
+    <div class="blk b-act"><span class="t">仲裁应对</span><ul><li>书面要求公司提供岗位的特殊工时审批批复（含批准期限）。</li><li>无批复：主张按标准工时核算延时加班、休息日加班、法定节假日加班费；举证用打卡记录、工作群记录、邮件发送时间。</li><li>有批复但已过期或未覆盖你所在岗位：同样主张按标准工时计算。</li></ul></div>
+  </div>
+</div>
+
+<!-- 3 -->
+<div class="card lv-high" id="i3">
+  <h3><span class="n">03</span>请假手续与旷工 <span class="tag t-part">部分重叠</span> <span class="tag t-high">高：可被滥用为解除依据</span></h3>
+  <div class="cbody">
+    <div class="two">
+      <div class="orig"><span class="q">合同 4.5</span>乙方应事先获得其上司的批准，方能延迟上班、提前下班或不上班……<mark>否则甲方有权将其视为旷工处理</mark>。</div>
+      <div class="orig"><span class="q">手册 1.3(1)(2)</span><mark>未按公司规定履行请假手续的或未获公司书面批准的请假</mark>视为旷工；擅离工作岗位或因<mark class="a">不服从岗位调整或培训安排</mark>而擅自缺勤。</div>
+    </div>
+    <div class="blk b-diff"><span class="t">关键差异</span>合同只要求「上司批准」；手册改为「书面批准＋履行请假手续」，并新增第(2)项——<b>把「不服从调岗」直接等同于旷工</b>，这是合同里没有的规则。</div>
+    <div class="blk b-law"><span class="t">法律冲突</span><ul><li>《劳动合同法》第 35 条（<a href="https://www.pkulaw.com/chl/7ab5e7d605f859e6bdfb.html?way=mcp#tiao_35" target="_blank">原文↗</a>）：调岗须协商一致并书面；调岗不合法时，拒绝到岗不构成旷工。</li><li>《劳动合同法》第 40 条第（二）项（<a href="https://www.pkulaw.com/chl/7ab5e7d605f859e6bdfb.html?way=mcp#tiao_40" target="_blank">原文↗</a>）：不能胜任须先培训或调岗，而非直接认定违纪。</li><li>《工资支付暂行规定》第 16 条（<a href="https://www.pkulaw.com/chl/01434b92cbb35115bdfb.html?way=mcp#tiao_16" target="_blank">原文↗</a>）：缺勤 4 小时按半天计旷工，超出实际未提供劳动的时间部分缺乏依据；扣减不得超过当月工资 20%。</li></ul></div>
+    <div class="blk b-act"><span class="t">仲裁应对</span><ul><li>每天留痕：到岗打卡、工位拍照、邮件「本人已到岗，请安排工作」，形成完整在岗链条。</li><li>异议函写明「服从合法、合理的岗位安排，仅对调整的合法性提出异议」，避免被反向定性为不服从。</li><li>争点排序：调岗是否合法 → 缺勤是否可归责于本人 → 旷工天数是否达到手册规定的解除门槛 → 处分是否相当。</li></ul></div>
+  </div>
+</div>
+
+<!-- 4 -->
+<div class="card lv-high" id="i4">
+  <h3><span class="n">04</span>法定假期 <span class="tag t-part">部分重叠</span> <span class="tag t-high">高：变相降低法定待遇</span></h3>
+  <div class="cbody">
+    <div class="two">
+      <div class="orig"><span class="q">合同 4.6</span>乙方享有国家规定的<mark>法定节假日和婚假、产假等法定假期</mark>。</div>
+      <div class="orig"><span class="q">手册 3.1(5)</span>在<mark>法定年休假，病假、产假</mark>，陪产假、婚假等员工未实际到岗也未实际提供劳动期间，<mark class="a">绩效考核视为未完成，不予发放绩效奖金</mark>。</div>
+    </div>
+    <div class="blk b-diff"><span class="t">关键差异</span>假期名目雷同，但合同只确认「享有」，手册补了一条<b>待遇缩减规则</b>：同一批法定假期，从「带薪」变成「有薪无绩效」。</div>
+    <div class="blk b-law"><span class="t">法律冲突</span><ul><li>《职工带薪年休假条例》第 2 条、第 5 条（<a href="https://www.pkulaw.com/chl/da3d4a4e60aa59d2bdfb.html?way=mcp#tiao_2" target="_blank">原文↗</a>）：年休假期间享受与正常工作期间相同的工资收入。</li><li>《女职工劳动保护特别规定》第 5 条（<a href="https://www.pkulaw.com/chl/cdf82292dbb62ee9bdfb.html?way=mcp#tiao_5" target="_blank">原文↗</a>）：不得因怀孕、生育、哺乳降低工资。</li><li>《北京市工资支付规定》第 21 条（<a href="https://www.pkulaw.com/lar/2f82d2a57fa6cf97fa74d6e2671b1b2bbdfb.html?way=mcp#tiao_21" target="_blank">原文↗</a>）：病假工资不得低于本市最低工资标准的 80%。</li></ul></div>
+    <div class="blk b-act"><span class="t">仲裁应对</span><ul><li>先证明「绩效奖金属于工资组成」：录用通知书、offer 邮件、连续 12 个月工资条（绩效逐月固定发放）。</li><li>再算差额：按休假期数与同期正常出勤月份的绩效均值×假期天数，主张工资差额。</li><li>产假、年休假两笔分开列项，避免被合并压缩。</li></ul></div>
+  </div>
+</div>
+
+<!-- 5 -->
+<div class="card lv-mid" id="i5">
+  <h3><span class="n">05</span>工资构成 <span class="tag t-part">部分重叠</span> <span class="tag t-mid">中高：待岗降薪的口子</span></h3>
+  <div class="cbody">
+    <div class="two">
+      <div class="orig"><span class="q">合同 5.1</span>实行<mark>岗位等级工资制度</mark>为主的工资制度……乙方的级别为 10 级，乙方的工资详见「录用通知书」。<mark>津贴和绩效奖金将根据甲方相关规定执行</mark>。</div>
+      <div class="orig"><span class="q">手册 3.1</span>基本工资／项目津贴：员工在<mark class="a">指定业务项目上提供实际劳动时</mark>享有／项目其他／补贴／项目绩效奖金标准。</div>
+    </div>
+    <div class="blk b-diff"><span class="t">关键差异</span>合同说「按相关规定执行」，手册就是那个「规定」。手册把工资拆成多项，并把项目津贴、项目其他与「是否在项目上」绑定，<b>为待岗期间大幅降薪预留了口径</b>。</div>
+    <div class="blk b-law"><span class="t">法律冲突</span>《劳动合同法》第 35 条（<a href="https://www.pkulaw.com/chl/7ab5e7d605f859e6bdfb.html?way=mcp#tiao_35" target="_blank">原文↗</a>）：劳动报酬是必备条款，变更须协商一致并书面。《工资支付暂行规定》第 12 条（<a href="https://www.pkulaw.com/chl/01434b92cbb35115bdfb.html?way=mcp#tiao_12" target="_blank">原文↗</a>）：非因劳动者原因停工停产，一个工资支付周期内应按合同规定的标准支付工资。</div>
+    <div class="blk b-act"><span class="t">仲裁应对</span><ul><li>固定「工资构成是固定的」：连续多月的工资条若显示项目津贴/绩效月月恒定发放，可主张其属固定工资组成，而非「项目性浮动」。</li><li>待岗第一个月：主张按合同标准全额；此后未安排工作的，按北京规定不低于最低工资 70% 补差。</li><li>若公司未停工停产却只让个别人待岗，直接主张按原工资标准全额补足。</li></ul></div>
+  </div>
+</div>
+
+<!-- 6 -->
+<div class="card lv-mid" id="i6">
+  <h3><span class="n">06</span>发薪与工资异议期 <span class="tag t-full">完全雷同</span> <span class="tag t-mid">中：不能缩短法定救济</span></h3>
+  <div class="cbody">
+    <div class="two">
+      <div class="orig"><span class="q">合同 5.2、5.4</span>以<mark>人民币</mark>形式支付……乙方<mark>每月领取工资后可在 5 个工作日内</mark>提出异议……<mark>逾期未提出异议，视为甲方已及时足额支付工资</mark>。</div>
+      <div class="orig"><span class="q">手册 3.2</span>以<mark>银行转账</mark>方式发放工资……并设<mark>同样的 5 个工作日异议期</mark>与<mark>逾期视为足额支付</mark>规则。</div>
+    </div>
+    <div class="blk b-diff"><span class="t">关键差异</span>无实质差异——这是<b>同一条限制被写了两遍</b>，公司会主张「双重确认、你早已知悉并接受」。</div>
+    <div class="blk b-law"><span class="t">法律冲突</span><ul><li>《劳动争议调解仲裁法》第 27 条（<a href="https://www.pkulaw.com/chl/d257b3027949da71bdfb.html?way=mcp#tiao_27" target="_blank">原文↗</a>）：仲裁时效 1 年；拖欠劳动报酬在劳动关系存续期间不受 1 年限制。约定 5 个工作日不能缩短法定时效。</li><li>《劳动合同法》第 26 条第（二）项（<a href="https://www.pkulaw.com/chl/7ab5e7d605f859e6bdfb.html?way=mcp#tiao_26" target="_blank">原文↗</a>）：排除劳动者权利的条款无效。</li></ul></div>
+    <div class="blk b-act"><span class="t">仲裁应对</span><ul><li>不必与「5 个工作日」硬碰，改用实证：只要每月工资条与实际发放有差额，随时可主张，时效从应发之日起算。</li><li>但实务上仍建议<b>每月书面提一次异议</b>：既防止被认定默认，又能中断时效。</li><li>主张该条「仅约束对账差错，不产生放弃差额的效果」。</li></ul></div>
+  </div>
+</div>
+
+<!-- 7 -->
+<div class="card lv-ok" id="i7">
+  <h3><span class="n">07</span>社会保险与公积金 <span class="tag t-full">逐字雷同</span> <span class="tag t-ok">无实质冲突</span></h3>
+  <div class="cbody">
+    <div class="two">
+      <div class="orig"><span class="q">合同 6.1</span>甲方应<mark>按照国家和当地有关规定，为乙方缴纳社会保险和住房公积金</mark>，乙方承担部分由甲方代扣代缴。</div>
+      <div class="orig"><span class="q">手册 3.4</span>公司<mark>按照国家和当地有关规定</mark>为员工<mark>缴纳社会保险和住房公积金</mark>，员工承担部分由公司代扣代缴。</div>
+    </div>
+    <div class="blk b-diff"><span class="t">关键差异</span>仅「乙方」改为「员工」，无实质差异。</div>
+    <div class="blk b-law"><span class="t">法律冲突</span>无。属对法定义务的重复确认。</div>
+    <div class="blk b-act"><span class="t">仲裁应对</span>此条不构成争议点，但可作为<b>核查切口</b>：调取社保缴费明细，核对缴费基数是否等于实际工资。若按最低基数缴纳，可另行向社保稽核部门投诉（此类请求一般不属仲裁受理范围）。</div>
+  </div>
+</div>
+
+<!-- 8 -->
+<div class="card lv-high" id="i8">
+  <h3><span class="n">08</span>病假、工伤与三期待遇 <span class="tag t-part">部分重叠</span> <span class="tag t-high">高：循环指向、实质减损</span></h3>
+  <div class="cbody">
+    <div class="two">
+      <div class="orig"><span class="q">合同 6.2、6.3</span>因病或非因工负伤期间待遇按<mark>法律、法规及公司相关规定</mark>执行；因工负伤及女职工孕期、产假和哺乳假等待遇按<mark>法律、法规及公司相关规定</mark>执行。</div>
+      <div class="orig"><span class="q">手册 3.1(5)</span>病假、产假、陪产假期间「<mark class="a">绩效考核视为未完成，不予发放绩效奖金</mark>」。</div>
+    </div>
+    <div class="blk b-diff"><span class="t">关键差异</span>合同用「按法律规定」兜底，手册用「公司规定」做了减法，形成<b>循环指向</b>：本该适用法定标准，却被引到公司自己的规则上。</div>
+    <div class="blk b-law"><span class="t">法律冲突</span><ul><li>《北京市工资支付规定》第 21 条（<a href="https://www.pkulaw.com/lar/2f82d2a57fa6cf97fa74d6e2671b1b2bbdfb.html?way=mcp#tiao_21" target="_blank">原文↗</a>）：病假工资不得低于最低工资标准的 80%。</li><li>《女职工劳动保护特别规定》第 5 条（<a href="https://www.pkulaw.com/chl/cdf82292dbb62ee9bdfb.html?way=mcp#tiao_5" target="_blank">原文↗</a>）：不得因生育降低工资。</li><li>《劳动合同法》第 42 条第（三）项（<a href="https://www.pkulaw.com/chl/7ab5e7d605f859e6bdfb.html?way=mcp#tiao_42" target="_blank">原文↗</a>）：医疗期内不得依第 40、41 条解除。</li></ul></div>
+    <div class="blk b-act"><span class="t">仲裁应对</span><ul><li>病假：核对病假工资是否低于北京最低工资 80%，低则主张差额。</li><li>产假：主张生育津贴与工资的差额由公司补足（就高不就低）。</li><li>程序上先走「要求补发」的书面催告，再考虑依第 38 条主张被迫解除，不要直接辞职。</li></ul></div>
+  </div>
+</div>
+
+<!-- 9 -->
+<div class="card lv-high" id="i9">
+  <h3><span class="n">09</span>规章制度与处分权 <span class="tag t-part">部分重叠</span> <span class="tag t-high">高：全案胜负手</span></h3>
+  <div class="cbody">
+    <div class="two">
+      <div class="orig"><span class="q">合同 8.1</span>甲方有权<mark>在不与法律法规相抵触的情况下，遵循民主原则，制定员工手册及其他各项规章制度</mark>……乙方应严格遵守……否则甲方<mark>可根据单位规章制度，给予相应的处分</mark>。</div>
+      <div class="orig"><span class="q">手册 4.2、4.3</span>处分种类：警告／严重警告／解除劳动合同；A 类 32 项、B 类 22 项、C 类 46 项违纪行为。</div>
+    </div>
+    <div class="blk b-diff"><span class="t">关键差异</span>雷同点在于「处分权指向规章制度」。但合同 8.1 设了两个前提——<b>不抵触法律、遵循民主原则</b>；手册通篇未记载任何民主程序，前提是否满足须由公司举证。</div>
+    <div class="blk b-law"><span class="t">法律冲突</span><ul><li>《劳动合同法》第 4 条（<a href="https://www.pkulaw.com/chl/7ab5e7d605f859e6bdfb.html?way=mcp#tiao_4" target="_blank">原文↗</a>）：涉及报酬、工时、休假、劳动纪律的制度，须经职代会或全体职工讨论、与工会或职工代表协商确定，并公示或告知。</li><li>司法解释（一）第 50 条（<a href="https://www.pkulaw.com/chl/3791cba162bb6c3fbdfb.html?way=mcp#tiao_50" target="_blank">原文↗</a>）：三要件齐备才能作为依据；与合同不一致时，劳动者可请求优先适用合同。</li><li>司法解释（一）第 44 条（<a href="https://www.pkulaw.com/chl/3791cba162bb6c3fbdfb.html?way=mcp#tiao_44" target="_blank">原文↗</a>）：解除、减薪等决定由用人单位负举证责任。</li></ul></div>
+    <div class="blk b-act"><span class="t">仲裁应对</span><ul><li><b>第一问</b>：要求公司出示 2025 版手册的职代会/全体职工讨论记录、与工会协商记录。</li><li><b>第二问</b>：要求出示对你的公示告知凭证（阅读记录、点击确认、签收、培训签到）。仅「OA 挂网」不足以证明你知悉。</li><li><b>第三问</b>：逐条挑内容违法（见第 3、4、12、13、15 项），主张条款对所有人均无效。</li><li>请求项写「确认该手册对本人不发生变更效力」，放在最前面。</li></ul></div>
+  </div>
+</div>
+
+<!-- 10 -->
+<div class="card lv-mid" id="i10">
+  <h3><span class="n">10</span>保密义务 <span class="tag t-part">部分重叠</span> <span class="tag t-mid">中：门槛被降低</span></h3>
+  <div class="cbody">
+    <div class="two">
+      <div class="orig"><span class="q">合同 9.1、9.2</span>乙方负有<mark>当然的保密义务</mark>；未经书面同意……<mark>不得向任何第三方（包括不得知悉该项秘密的甲方其他员工）泄漏甲方的任何商业秘密</mark>。</div>
+      <div class="orig"><span class="q">手册 C 类 32</span>未能遵守公司保密规定，或未能妥善保管公司及客户的资料，或未经许可擅自携带公司电脑及外部记忆储存体带出公司，或<mark class="a">在公共场所谈论涉及公司或客户机密的</mark>——直接解除。</div>
+    </div>
+    <div class="blk b-diff"><span class="t">关键差异</span>保密义务本身雷同；手册把违约情形具体化为<b>严重违纪（直接解除）</b>，并新增「公共场所谈论」「携带设备外出」等低门槛情形。</div>
+    <div class="blk b-law"><span class="t">法律冲突</span>《劳动合同法》第 39 条第（二）项（<a href="https://www.pkulaw.com/chl/7ab5e7d605f859e6bdfb.html?way=mcp#tiao_39" target="_blank">原文↗</a>）要求「<b>严重</b>违反规章制度」。手册把一个「谈论」「带出」的动作直接等同于严重违纪，缺少程度区分，也缺少申辩程序。</div>
+    <div class="blk b-act"><span class="t">仲裁应对</span><ul><li>争「未达严重程度」：主张无实际泄露后果、无损失、无主观恶意。</li><li>争「比例失当」：同类行为在手册内部亦有仅警告的轻档（如 A 类一般违纪），公司却直接解除，处分与过错不相称。</li><li>若涉及客户资料，要求公司举证实际损失与因果关系。</li></ul></div>
+  </div>
+</div>
+
+<!-- 11 -->
+<div class="card lv-mid" id="i11">
+  <h3><span class="n">11</span>保密协议与竞业限制 <span class="tag t-part">部分重叠</span> <span class="tag t-mid">中：违约金条款受限</span></h3>
+  <div class="cbody">
+    <div class="two">
+      <div class="orig"><span class="q">合同 9 及竞业条款</span>另签《保密协议》并约定竞业限制，竞业义务「以甲方通知为准」。</div>
+      <div class="orig"><span class="q">手册 C 类 34</span>违反<mark>《员工保密协议》</mark>规定的，造成严重影响的——直接解除。</div>
+    </div>
+    <div class="blk b-diff"><span class="t">关键差异</span>两份文件指向同一份协议；手册把违约<b>直接升格为解除事由</b>，且隐含违约金主张。</div>
+    <div class="blk b-law"><span class="t">法律冲突</span>《劳动合同法》第 25 条（<a href="https://www.pkulaw.com/chl/7ab5e7d605f859e6bdfb.html?way=mcp#tiao_25" target="_blank">原文↗</a>）：除服务期与竞业限制外，不得约定由劳动者承担违约金。第 23 条（<a href="https://www.pkulaw.com/chl/7ab5e7d605f859e6bdfb.html?way=mcp#tiao_23" target="_blank">原文↗</a>）：竞业限制须按月支付经济补偿，未支付达三个月，劳动者可请求解除竞业限制。</div>
+    <div class="blk b-act"><span class="t">仲裁应对</span><ul><li>若公司主张保密违约金：直接抗辩该约定无效（第 25 条）。</li><li>若公司主张竞业限制：先查是否按月支付补偿；未支付即书面催告，三个月后可请求解除。</li><li>若你已实际履行竞业义务而公司未付补偿，可主张履行期间的经济补偿。</li></ul></div>
+  </div>
+</div>
+
+<!-- 12 -->
+<div class="card lv-high" id="i12">
+  <h3><span class="n">12</span>辞职提前通知 <span class="tag t-full">逐字雷同</span> <span class="tag t-high">高：把「通知」偷换成「审批」</span></h3>
+  <div class="cbody">
+    <div class="two">
+      <div class="orig"><span class="q">合同 11.2.2</span>乙方解除本合同，应当<mark>提前三十日以书面形式通知甲方</mark>，辞职书呈交主管或人事部门，双方协商确定乙方最后工作日期；试用期内须<mark>提前三日书面通知</mark>。</div>
+      <div class="orig"><span class="q">手册 2.3(1)</span>非试用期内员工辞职，应<mark>提前 30 日书面提交辞职申请</mark>，<mark class="a">得到经理审批后</mark>进入离职流程。</div>
+    </div>
+    <div class="blk b-diff"><span class="t">关键差异</span>全表<b>最危险的一处「雷同」</b>：合同写「通知」，手册写「申请＋经理审批」。六个字的差别，把法定的单方解除权变成了需要单位同意的申请。</div>
+    <div class="blk b-law"><span class="t">法律冲突</span>《劳动合同法》第 37 条（<a href="https://www.pkulaw.com/chl/7ab5e7d605f859e6bdfb.html?way=mcp#tiao_37" target="_blank">原文↗</a>）：「劳动者提前三十日以书面形式通知用人单位，可以解除劳动合同。」——解除权自通知到达即成立，<b>不以用人单位批准为条件</b>。</div>
+    <div class="blk b-act"><span class="t">仲裁应对</span><ul><li>辞职文件标题写「解除劳动合同通知书」，<b>不写「申请」</b>。</li><li>通过 EMS 寄送＋邮件同步，内件品名写明「解除劳动合同通知书」，保留妥投记录。</li><li>30 日期满即解除，无需公司审批；公司不办离职手续、不出具解除证明的，可主张因此造成的损失。</li><li>切勿在公司模板上签「辞职申请」——会被当作「劳动者主动辞职」，丧失一切补偿。</li></ul></div>
+  </div>
+</div>
+
+<!-- 13 -->
+<div class="card lv-high" id="i13">
+  <h3><span class="n">13</span>劳动合同终止情形 <span class="tag t-full">逐条雷同</span> <span class="tag t-high">高：末尾多一句新增</span></h3>
+  <div class="cbody">
+    <div class="two">
+      <div class="orig"><span class="q">合同 11.3</span>a) <mark>劳动合同期满</mark>；b) 甲方被依法宣告破产；c) 甲方决定解散、被吊销营业执照、责令关闭或者被撤销；d) <mark>乙方开始依法享受基本养老保险待遇</mark>；e) <mark>乙方死亡，或被宣告死亡或宣告失踪</mark>；f) <mark>法律、行政法规规定的其他情形</mark>。</div>
+      <div class="orig"><span class="q">手册 2.2</span>（一）至（六）与合同六项<b>逐条对应</b>（另加「达到法定退休年龄」）；末尾新增：<mark class="a">劳动合同到期前……如公司与员工任何一方不愿续订劳动合同的，则劳动合同终止，进入离职流程</mark>。</div>
+    </div>
+    <div class="blk b-diff"><span class="t">关键差异</span>前面越像，越容易让人忽略最后那句：<b>在封闭列举之外增设了第七种终止条件</b>，并把终止时点从「期满」提前到「不愿续订的意思表示」。</div>
+    <div class="blk b-law"><span class="t">法律冲突</span><ul><li>《劳动合同法实施条例》第 13 条（<a href="https://www.pkulaw.com/chl/aae289ed71e4880abdfb.html?way=mcp#tiao_13" target="_blank">原文↗</a>）：不得在第 44 条规定的终止情形之外约定其他终止条件。</li><li>《劳动合同法》第 44 条（<a href="https://www.pkulaw.com/chl/7ab5e7d605f859e6bdfb.html?way=mcp#tiao_44" target="_blank">原文↗</a>）：终止情形为封闭列举，兜底项仅限「法律、行政法规」。</li><li>第 46 条第（五）项（<a href="https://www.pkulaw.com/chl/7ab5e7d605f859e6bdfb.html?way=mcp#tiao_46" target="_blank">原文↗</a>）：除「维持或提高条件而劳动者不同意」外，期满终止应支付经济补偿。</li><li>第 14 条第 2 款第（三）项（<a href="https://www.pkulaw.com/chl/7ab5e7d605f859e6bdfb.html?way=mcp#tiao_14" target="_blank">原文↗</a>）：连续两次固定期限后，劳动者提出续订应订无固定期限。</li><li>《北京市劳动合同规定》第 40、47 条（<a href="https://www.pkulaw.com/lar/8ccc6f507370c9ab6377ef92c15d8bb4bdfb.html?way=mcp#tiao_40" target="_blank">原文↗</a>）：期满前应提前 30 日书面通知意向；未提前通知，按上月日平均工资每延迟 1 日支付 1 日工资的赔偿金。</li></ul></div>
+    <div class="blk b-act"><span class="t">仲裁应对</span><ul><li>该条属<b>内容违法</b>，签字、民主程序、公示都救不了它——可直接主张无效。</li><li>若公司以「不愿续订」提前终止：主张违法终止，请求二倍经济补偿的赔偿金。</li><li>北京特有：主张未提前 30 日书面通知的按日赔偿金，须单独列项。</li><li>若你已连续签两次固定期限，在期满前<b>书面提出订立无固定期限劳动合同</b>并留送达凭证。</li></ul></div>
+  </div>
+</div>
+
+<!-- 14 -->
+<div class="card lv-mid" id="i14">
+  <h3><span class="n">14</span>离职手续与交接 <span class="tag t-part">部分重叠</span> <span class="tag t-mid">中：程序义务被转为旷工</span></h3>
+  <div class="cbody">
+    <div class="two">
+      <div class="orig"><span class="q">合同 11.2.2 及相关条款</span>……双方协商确定乙方最后工作日期；须完成工作交接与离职结算。</div>
+      <div class="orig"><span class="q">手册 2.4(1)(2)</span>员工在最后工作日必须<mark>妥善完成所有离职手续</mark>；<mark class="a">未按公司规定完成离职手续就擅自离开工作岗位的，公司将按旷工处理</mark>。</div>
+    </div>
+    <div class="blk b-diff"><span class="t">关键差异</span>都要求完成交接；手册新增「未办手续按旷工处理」，<b>把程序义务转化为旷工事实</b>，进而可触发违纪解除。</div>
+    <div class="blk b-law"><span class="t">法律冲突</span><ul><li>《劳动合同法》第 37 条（<a href="https://www.pkulaw.com/chl/7ab5e7d605f859e6bdfb.html?way=mcp#tiao_37" target="_blank">原文↗</a>）：辞职于通知期满即生效，不因未办完手续而延续劳动关系。</li><li>《劳动合同法》第 39 条（<a href="https://www.pkulaw.com/chl/7ab5e7d605f859e6bdfb.html?way=mcp#tiao_39" target="_blank">原文↗</a>）：以「严重违纪」解除须以真实违纪事实为前提，不能以未办手续倒推旷工。</li></ul></div>
+    <div class="blk b-act"><span class="t">仲裁应对</span><ul><li>办交接时逐项签收、留存《交接清单》，把「手续」做满，堵住这条口子。</li><li>公司拒绝办离职手续或扣发工资：书面催告，并主张被扣工资及因此造成的损失。</li><li>不要签「自愿放弃结算」「无任何争议」类文件。</li></ul></div>
+  </div>
+</div>
+
+<!-- 15 -->
+<div class="card lv-high" id="i15">
+  <h3><span class="n">15</span>试用期与录用条件 <span class="tag t-part">部分重叠</span> <span class="tag t-high">高：不胜任被改写为不符录用条件</span></h3>
+  <div class="cbody">
+    <div class="two">
+      <div class="orig"><span class="q">合同 2</span>约定试用期期限、试用期工资标准与转正程序。</div>
+      <div class="orig"><span class="q">手册 2.1</span>列举 18 项「视为不符合录用条件」情形，含「<mark class="a">无法完成公司分配的工作任务或工作指标</mark>」「试用期内考核或安排的测试不合格」「试用期内出勤率低于 70%」等。</div>
+    </div>
+    <div class="blk b-diff"><span class="t">关键差异</span>合同只约定期限与工资；手册把「录用条件」<b>扩张为业绩指标</b>，实质把「不能胜任工作」改写成「不符合录用条件」。</div>
+    <div class="blk b-law"><span class="t">法律冲突</span><ul><li>《劳动合同法》第 39 条第（一）项（<a href="https://www.pkulaw.com/chl/7ab5e7d605f859e6bdfb.html?way=mcp#tiao_39" target="_blank">原文↗</a>）：仅「不符合录用条件」可即时解除，且录用条件须在录用前明确告知。</li><li>第 40 条第（二）项（<a href="https://www.pkulaw.com/chl/7ab5e7d605f859e6bdfb.html?way=mcp#tiao_40" target="_blank">原文↗</a>）：不能胜任须先培训或调岗，仍不能胜任才可解除，并须提前 30 日通知或付代通知金＋经济补偿。</li></ul></div>
+    <div class="blk b-act"><span class="t">仲裁应对</span><ul><li>要求公司出示「录用时已明确告知的录用条件」原件与你的签收记录；事后由手册补充的不算。</li><li>若公司以「完不成指标」解除，主张属第 40 条情形，公司未履行培训/调岗与代通知金义务，构成违法解除。</li><li>注意：本条主要对仍在试用期或新入职者有用，已转正的可略过。</li></ul></div>
+  </div>
+</div>
+
+<h2>三、仲裁请求与证据</h2>
+<div class="blk b-act" style="margin-top:0">
+  <span class="t">建议的请求事项（同一份申请书，按此顺序）</span>
+  <ol class="req">
+    <li>确认《员工手册 2025 年 11 月版本》对本人不发生劳动合同变更效力；</li>
+    <li>确认《员工手册递交确认及对条款的理解声明》中「公司有权不时修订、以公告为准」部分无效；</li>
+    <li>撤销违纪处分，返还因处分扣减的工资；</li>
+    <li>支付待岗期间工资差额（按合同标准与实际发放的差额）；</li>
+    <li>如已解除：支付违法解除劳动合同赔偿金（经济补偿的二倍）；</li>
+    <li>备位：如认定公司未提供劳动条件，支付被迫解除的经济补偿；</li>
+    <li>支付未休年休假 300% 工资报酬；</li>
+    <li>支付法定假期被扣减的绩效工资差额；</li>
+    <li>支付未足额支付的加班费（特殊工时无审批的，按标准工时核算）；</li>
+    <li>支付未提前 30 日书面通知终止的按日赔偿金（北京地区特有）。</li>
+  </ol>
+</div>
+
+<div class="blk b-diff">
+  <span class="t">必备证据</span>
+  <ul class="ev">
+    <li>劳动合同全套（含附件、确认书、录用通知书）——证明固定工资构成与合同约定；</li>
+    <li>OA 手册页面连续录屏（含网址、系统时间、版本与生效日期）——证明仅公告、无阅读确认；</li>
+    <li>书面异议函及送达记录——证明及时异议、未默示接受、中断时效；</li>
+    <li>待岗通知、工资条、银行流水——证明待岗起点与差额；</li>
+    <li>每日到岗留痕（打卡、工位照片、报到邮件）——证明未构成旷工；</li>
+    <li>违纪通知与送达记录——固定处分的依据、时间与程序；</li>
+    <li>部门运营与同事在岗情况——证明不构成停工停产。</li>
+  </ul>
+</div>
+
+<h2>四、结论</h2>
+<div class="blk b-law" style="margin-top:0">
+  <p style="margin:0 0 8px">两份文件重合约三成，重合的方式很讲究：<b>对劳动者有利的条款抄得几乎一字不差，对劳动者不利的条款抄完之后悄悄加一句。</b></p>
+  <p style="margin:0">因此「雷同」在这里不是「一致」的同义词，而是<b>替换的外壳</b>。仲裁中真正要打的，是表中标「高」的 7 组：第 3、4、8、9、12、13、15 项——它们分别对应「旷工认定」「法定假期待遇」「病假三期」「制度效力」「辞职审批」「终止条件」「试用期」。</p>
+</div>
+
+<footer>
+  本表依据两份文件原文与北大法宝收录的现行法规编制，为资料整理与研究辅助，不构成法律意见。原文摘录以「……」表示省略，标点与编号保持原样；条款效力的最终认定仍需结合工资流水、考勤记录、待岗通知等证据，建议在发出正式函件或申请仲裁前由执业律师复核。法条链接请以 pkulaw.com 原文为准。
+</footer>
+
+</div>
+</body>
+</html>
